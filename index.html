@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentality Movement | Website redesign concept</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#ED4423;--teal:#2B5566;--teal-d:#1F4150;--gold:#C9A52D;--sky:#8FD3EE;--ink:#22404D;--mist:#F3F6F7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font-family:'Open Sans',Arial,sans-serif;color:var(--ink);font-size:17px;line-height:1.65;background:#fff}
+h1,h2,h3,h4{font-family:Arvo,Georgia,serif;color:var(--teal);margin:0;line-height:1.15}
+p{margin:0}
+a{color:var(--teal)}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.eyebrow{font:700 13px 'Open Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 34px;font:700 15px 'Open Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:filter .2s,transform .2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-white{background:#fff;color:var(--teal)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);clip-path:none;border-radius:2px}
+.tm{font-size:.6em;vertical-align:super}
+
+.concept-bar{background:#FFF4E5;color:#7A4A00;text-align:center;font:600 13px/1.4 'Open Sans',sans-serif;padding:7px 16px;border-bottom:1px solid #F4DDB8}
+.concept-bar a{color:#7A4A00}
+.topbar{background:var(--teal);color:#fff;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:16px}
+.topbar a{color:#fff;text-decoration:none;font-weight:600}
+.topbar span{opacity:.85}
+.site-header{background:#fff;position:sticky;top:0;z-index:60;box-shadow:0 2px 14px rgba(43,85,102,.08)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:88px;position:relative}
+.brand img{height:54px;width:auto}
+.main-nav{display:flex;align-items:center;gap:6px}
+.main-nav>.item{position:relative}
+.main-nav .top{display:flex;align-items:center;gap:6px;padding:12px 14px;font:400 17px Arvo,serif;color:var(--teal);text-decoration:none;background:none;border:0;cursor:pointer}
+.main-nav .top svg{transition:transform .2s}
+.sub{position:absolute;left:0;top:100%;min-width:270px;background:#fff;border-top:3px solid var(--orange);box-shadow:0 18px 40px rgba(31,65,80,.16);padding:10px 0;display:none}
+.item:hover .sub,.item:focus-within .sub{display:block}
+.item:hover .top svg{transform:rotate(180deg)}
+.sub a{display:flex;align-items:center;gap:10px;padding:11px 20px;text-decoration:none;color:var(--teal);font-weight:600;font-size:15px}
+.sub a:hover{background:var(--mist);color:var(--orange)}
+.sub a::before{content:"";width:9px;height:12px;background:var(--orange);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%);flex:none}
+.sub .note{font-size:12px;font-weight:600;color:#6B8792;margin-left:auto}
+.main-nav .cta{margin-left:10px}
+.menu-btn{display:none;align-items:center;gap:8px;background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:2px;padding:0 16px;min-height:46px;font:700 15px 'Open Sans',sans-serif;cursor:pointer}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-open{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:inline}
+
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--teal-d)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,65,80,.95) 0%,rgba(31,65,80,.82) 45%,rgba(31,65,80,.25) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:110px;padding-bottom:120px}
+.hero h1{color:#fff;font-size:clamp(40px,5.6vw,70px);font-style:italic;max-width:760px}
+.hero h1 .arrow{color:var(--orange);font-style:normal}
+.hero p.lead{font-size:20px;max-width:560px;margin:24px 0 36px;color:#E3EEF2}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px}
+.chev{position:absolute;right:-60px;bottom:-40px;z-index:1;width:380px;opacity:.9}
+
+.stats{background:var(--teal);padding:64px 0 0}
+.stats h2{color:#fff;text-align:center;font-size:clamp(28px,3.4vw,40px);margin-bottom:36px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{position:relative;aspect-ratio:1/1.02;overflow:hidden}
+.stat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.stat:hover img{transform:scale(1.05)}
+.stat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,65,80,.1) 30%,rgba(31,65,80,.88) 100%)}
+.stat .t{position:absolute;left:0;right:0;bottom:34px;z-index:1;text-align:center;color:#fff;padding:0 16px}
+.stat .n{font:700 clamp(54px,7vw,92px)/1 'Open Sans',sans-serif}
+.stat .l{font-weight:700;font-size:19px;margin-top:6px}
+.diff{background:var(--teal);color:#fff;text-align:center;padding:52px 0 60px}
+.diff h3{color:#fff;font-size:clamp(22px,2.6vw,30px)}
+.diff .path{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:20px 0 12px}
+.diff .path span{font:700 clamp(18px,2vw,24px) Arvo,serif;background:rgba(255,255,255,.08);padding:10px 22px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.diff .path span:nth-child(odd){background:var(--orange)}
+.diff .path i{font-style:normal;color:var(--sky);align-self:center;font-weight:700}
+.diff p{color:#CFE1E7}
+
+section.pad{padding:100px 0}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.split h2{font-size:clamp(32px,3.6vw,46px);margin:10px 0 22px}
+.split p+p{margin-top:16px}
+.photo-frame{position:relative}
+.photo-frame img{width:100%;aspect-ratio:4/3.3;object-fit:cover;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%,0 14%)}
+.photo-frame .play{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:12px;background:#fff;color:var(--teal);text-decoration:none;font-weight:700;padding:12px 20px 12px 12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.photo-frame .play b{width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.goal-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.goal-list span{font-size:14px;font-weight:600;background:var(--mist);border-left:3px solid var(--orange);padding:6px 12px}
+
+.focus{background:var(--mist)}
+.center-head{text-align:center;max-width:760px;margin:0 auto 52px}
+.center-head h2{font-size:clamp(32px,3.6vw,46px);margin:10px 0 14px}
+.focus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.focus-card{background:#fff;box-shadow:0 10px 30px rgba(31,65,80,.08);display:flex;flex-direction:column}
+.focus-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.focus-card .b{padding:34px;display:flex;flex-direction:column;gap:14px;flex:1}
+.focus-card h3{font-size:28px}
+.count{display:inline-block;align-self:flex-start;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--teal);padding:4px 12px}
+.focus-card .more{margin-top:auto;font-weight:700;color:var(--orange);text-decoration:none}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.step{position:relative}
+.step img{width:100%;aspect-ratio:3/2.2;object-fit:cover}
+.step .num{position:absolute;top:0;left:0;background:var(--orange);color:#fff;font:700 22px Arvo,serif;width:58px;height:58px;display:grid;place-items:center}
+.step h3{font-size:24px;margin:22px 0 10px}
+.step p{font-size:16px}
+.step .q{margin-top:12px;font-style:italic;color:var(--orange);font-weight:600;font-size:15px}
+
+.ess{background:var(--teal);color:#fff}
+.ess h2,.ess h3{color:#fff}
+.ess .center-head p{color:#CFE1E7}
+.ess-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.ess-card{background:rgba(255,255,255,.06);border-top:4px solid var(--orange)}
+.ess-card img{width:100%;aspect-ratio:8/5;object-fit:cover}
+.ess-card .b{padding:22px}
+.ess-card h3{font-size:21px;margin-bottom:8px}
+.ess-card p{font-size:15px;color:#D7E6EB}
+.think{display:flex;justify-content:center;gap:16px;margin-top:44px;font:700 italic clamp(30px,4vw,48px) Arvo,serif}
+.think span:last-child{color:var(--orange)}
+
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;text-align:center}
+.values img{width:110px;margin:0 auto 18px}
+.values h3{color:var(--gold);font-size:28px;font-weight:400;margin-bottom:10px}
+.values p{font-size:16px}
+
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:980px;margin:0 auto}
+.plan{border:2px solid #DDE7EA;padding:40px;display:flex;flex-direction:column;gap:18px;background:#fff}
+.plan.elite{border-color:var(--teal);background:var(--teal);color:#fff;position:relative}
+.plan.elite h3,.plan.elite .price{color:#fff}
+.plan .tag{position:absolute;top:-16px;right:28px;background:var(--orange);color:#fff;font-weight:700;font-size:12px;letter-spacing:.1em;padding:6px 14px}
+.plan h3{font-size:28px}
+.plan .price{font:700 52px/1 'Open Sans',sans-serif;color:var(--teal)}
+.plan .price small{font-size:14px;letter-spacing:.1em;font-weight:700;color:var(--orange);display:block;margin-top:8px}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.plan li{display:flex;gap:12px;font-size:15px}
+.plan li b{display:block;font-size:16px}
+.plan li::before{content:"";flex:none;width:12px;height:16px;margin-top:5px;background:var(--orange);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%)}
+.plan .btn{margin-top:auto;align-self:flex-start}
+
+.founder{background:var(--mist)}
+.founder .split{grid-template-columns:.9fr 1.1fr}
+.founder-photos{position:relative;min-height:560px}
+.founder-photos img{position:absolute;object-fit:cover;box-shadow:0 18px 40px rgba(31,65,80,.18)}
+.founder-photos .a{left:0;top:0;width:66%;height:80%}
+.founder-photos .b2{right:0;bottom:0;width:48%;height:52%;border:8px solid #fff}
+.founder blockquote{margin:22px 0;padding:6px 0 6px 22px;border-left:4px solid var(--orange);font:italic 19px/1.6 Arvo,serif;color:var(--teal)}
+.book{display:flex;gap:18px;align-items:center;background:#fff;padding:18px 22px;margin-top:26px;box-shadow:0 8px 24px rgba(31,65,80,.08)}
+.book .cover{flex:none;width:62px;height:86px;background:linear-gradient(160deg,var(--teal),var(--teal-d));color:#fff;font:700 9px/1.2 Arvo,serif;padding:8px 6px;display:flex;align-items:flex-end;border-left:5px solid var(--orange)}
+.book .t{flex:1;min-width:0}
+.book .t b{font-family:Arvo,serif;color:var(--teal);font-size:17px;display:block}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.creds span{font-size:13px;font-weight:600;background:#fff;border:1px solid #D7E3E7;padding:5px 11px}
+
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.quote{background:#fff;border:1px solid #E1EAED;padding:32px;display:flex;flex-direction:column;gap:18px;position:relative}
+.quote::before{content:"\201C";position:absolute;top:6px;right:22px;font:700 90px/1 Arvo,serif;color:#F3D6CF}
+.quote p{font-size:16px}
+.quote .who{margin-top:auto;font-weight:700;color:var(--teal);font-size:15px}
+.quote .who span{display:block;font-weight:400;color:#5D7883;font-size:14px}
+
+.partners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.partner{border-top:4px solid var(--teal);background:var(--mist);padding:30px;display:flex;flex-direction:column;gap:12px}
+.partner .logo{height:92px;display:flex;align-items:center}
+.partner .logo img{max-height:92px;width:auto}
+.partner .wordmark{font:700 26px Arvo,serif;color:var(--teal)}
+.partner .wordmark.jp{font-family:Georgia,serif;font-style:italic;color:#F29A1F;font-weight:400;font-size:34px}
+.partner h3{font-size:22px}
+.partner p{font-size:15px}
+.partner a{margin-top:auto;font-weight:700;color:var(--orange);text-decoration:none}
+
+.cta-band{position:relative;color:#fff;overflow:hidden;background:var(--orange)}
+.cta-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta-band .wrap{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px;padding-top:80px;padding-bottom:80px}
+.cta-band h2{color:#fff;font-style:italic;font-size:clamp(34px,4vw,52px);margin-bottom:16px}
+.cta-band p{max-width:620px;font-size:18px}
+
+footer{background:var(--teal);color:#fff;padding:64px 0 34px;position:relative;overflow:hidden}
+footer .grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:flex-start}
+footer .flogo{height:70px;width:auto}
+footer nav{display:flex;flex-wrap:wrap;gap:14px 26px;font-family:Arvo,serif}
+footer nav a{color:#fff;text-decoration:none}
+footer .legal{border-top:1px solid rgba(255,255,255,.18);margin-top:40px;padding-top:24px;display:flex;flex-wrap:wrap;gap:12px 30px;font-size:14px;color:#CFE1E7}
+footer .legal a{color:#fff}
+
+@media (max-width:1080px){
+ .main-nav{display:none;position:absolute;left:-28px;right:-28px;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px 28px 24px;box-shadow:0 18px 30px rgba(31,65,80,.15);max-height:calc(100vh - 140px);overflow:auto}
+ .main-nav.open{display:flex}
+ .main-nav .top{width:100%;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #E6EEF0}
+ .sub{position:static;display:none;box-shadow:none;border-top:0;padding:4px 0 10px 8px;min-width:0}
+ .item:hover .sub{display:none}
+ .item.open .sub,.item:focus-within .sub{display:block}
+ .item.open .top svg{transform:rotate(180deg)}
+ .main-nav .cta{margin:18px 0 0;align-self:stretch}
+ .menu-btn{display:inline-flex}
+ .ess-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .values{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+ .split,.founder .split{grid-template-columns:1fr;gap:40px}
+ .steps,.quotes,.partners,.focus-grid,.plans{grid-template-columns:1fr}
+ .founder-photos{min-height:440px}
+ section.pad{padding:72px 0}
+ .chev{display:none}
+}
+@media (max-width:640px){
+ .wrap{padding:0 20px}
+ .main-nav{left:-20px;right:-20px;padding:6px 20px 24px}
+ .brand img{height:42px}
+ .hdr{min-height:72px}
+ .topbar span{display:none}
+ .stat-grid{grid-template-columns:1fr}
+ .stat{aspect-ratio:16/10}
+ .ess-grid,.values{grid-template-columns:1fr}
+ .hero .wrap{padding-top:72px;padding-bottom:80px}
+ .cb-long{display:none}
+ .plan{padding:30px 24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="concept-bar">Website redesign concept by Mayowa Adejayan<span class="cb-long">, not the official site</span>. Visit <a href="https://mindmove.co/">mindmove.co</a></div>
+
+<div class="topbar"><div class="wrap"><span>Personal &amp; professional development for anyone with any goal</span><a href="https://mindmove.co/login/">Login</a></div></div>
+
+<header class="site-header">
+<div class="wrap hdr">
+<a href="#" class="brand"><img src="images/logo.jpg" alt="Mentality Movement" width="903" height="189"></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span>
+</button>
+<nav id="main-nav" class="main-nav" aria-label="Main">
+<div class="item"><button class="top" type="button" aria-haspopup="true">About <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a href="#values">Vision &amp; Mission</a><a href="#founder">Founder of MM</a></div></div>
+<div class="item"><button class="top" type="button" aria-haspopup="true">Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a href="#membership">Membership</a><a href="#partners">Partnerships</a><a href="https://mindmove.co/coming-soon/">Keynote Speaker Engagements <span class="note">Soon</span></a><a href="https://mindmove.co/coming-soon/">Starter Coaching/Mentor Package <span class="note">Soon</span></a></div></div>
+<div class="item"><button class="top" type="button" aria-haspopup="true">Store <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a href="https://mindmove.co/coming-soon/">Physical Goods <span class="note">Soon</span></a><a href="https://amzn.to/3TmC528">Buy Book</a></div></div>
+<div class="item"><a class="top" href="https://amzn.to/3TmC528">Buy Book</a></div>
+<div class="item"><a class="top" href="#contact">Contact</a></div>
+<a class="btn btn-orange cta" href="https://mindmove.co/join-now/">Join Free</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<img class="bg" src="images/own-development.jpg" alt="">
+<div class="wrap">
+<p class="eyebrow" style="color:#FFB49F">Mentality Movement<span class="tm">™</span> · MINDMOVE<span class="tm">™</span></p>
+<h1 style="margin-top:18px">Improve Within <span class="arrow">&gt;</span> Elevate Others <span class="arrow">&gt;</span> Win in Results</h1>
+<p class="lead">For anyone with any goal looking for faster results. Close the gap between thought and action with focus and discipline.</p>
+<div class="actions">
+<a class="btn btn-orange" href="https://mindmove.co/join-now/">Join Now For Free</a>
+<a class="btn btn-line" href="https://www.youtube.com/watch?v=XYwKkVhl3ds"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch the video</a>
+</div>
+</div>
+<svg class="chev" viewBox="0 0 380 200" aria-hidden="true"><path d="M0 40h80l60 60-60 60H0l60-60z" fill="#ED4423"/><path d="M110 40h80l60 60-60 60h-80l60-60z" fill="#ED4423" opacity=".75"/><path d="M220 40h80l60 60-60 60h-80l60-60z" fill="#ED4423" opacity=".45"/></svg>
+</section>
+
+<section class="stats" aria-labelledby="stats-h">
+<div class="wrap"><h2 id="stats-h">Research Reveals Approximately…</h2></div>
+<div class="stat-grid">
+<div class="stat"><img src="images/stat-business.jpg" alt="Business person checking his watch"><div class="t"><div class="n">16%</div><div class="l">Leaders are Elite</div></div></div>
+<div class="stat"><img src="images/stat-desk.jpg" alt="Planning a business start-up project list"><div class="t"><div class="n">8%</div><div class="l">People Reach Their Goals</div></div></div>
+<div class="stat"><img src="images/stat-athlete.jpg" alt="Athlete tying a running shoe"><div class="t"><div class="n">2%</div><div class="l">Athletes Move to Professional Ranks</div></div></div>
+</div>
+<div class="diff"><div class="wrap">
+<h3>What makes these people different?</h3>
+<div class="path"><span>Improve Within</span><i>&gt;</i><span>Elevate Others</span><i>&gt;</i><span>Win in Results</span></div>
+<p>Mentality Movement<span class="tm">™</span>, for anyone with any goal looking for faster results.</p>
+</div></div>
+</section>
+
+<section class="pad" id="about">
+<div class="wrap split">
+<div>
+<p class="eyebrow">Own Your Development</p>
+<h2>Knowledge isn't the issue. Time and action are.</h2>
+<p>Do you ever lack motivation to start or complete tasks? Life responsibilities can be overwhelming and present challenges.</p>
+<p>Our belief emerged through research, observation, and experience. With the right developmental foundation, <strong>focus and discipline</strong>, goals and higher-level achievements are accomplished faster no matter what challenges we encounter.</p>
+<p>Mentality Movement<span class="tm">™</span> offers starter resources for more timely self-development and goal achievement via our <strong>MINDMOVE<span class="tm">™</span></strong> program, closing the gap by eliminating barriers between thought and action.</p>
+<div class="goal-list"><span>Get promoted faster</span><span>Open your own business</span><span>Get recruited to play in college</span><span>Communicate better</span><span>Free up time</span><span>Get in better shape</span></div>
+</div>
+<div class="photo-frame">
+<img src="images/focus.jpg" alt="Man sitting in an orange convertible, focused">
+<a class="play" href="https://www.youtube.com/watch?v=XYwKkVhl3ds"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></b>Watch: Mentality Movement</a>
+</div>
+</div>
+</section>
+
+<section class="pad focus" id="mindmove">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow">Our Focus</p><h2>MINDMOVE<span class="tm">™</span></h2><p>Movement is the action a person takes to complete a task, a project, or reach a goal. MINDMOVE teaches what it takes to start moving and to keep moving.</p></div>
+<div class="focus-grid">
+<article class="focus-card"><img src="images/elevate.jpg" alt="Group celebrating as two people embrace"><div class="b"><span class="count">3 components · initial movement</span><h3>Methodology for Movement</h3><p>Three components are necessary for initial movement to occur: defining the purpose, reducing distractions, and implementing discipline.</p><a class="more" href="#methodology">Explore the 3 factors →</a></div></article>
+<article class="focus-card"><img src="images/ess-capacity.jpg" alt="Person planning in a notebook beside a laptop"><div class="b"><span class="count">4 essentials · continued movement</span><h3>Essentials for Movement</h3><p>Work daily on Mindset, Awareness &amp; Self-control, Health, and Human Capacity to reduce distractions and keep improving.</p><a class="more" href="#essentials">Explore the 4 essentials →</a></div></article>
+</div>
+</div>
+</section>
+
+<section class="pad" id="methodology">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow">Methodology for Movement</p><h2>What does it take to initiate self-movement?</h2><p>Three important factors.</p></div>
+<div class="steps">
+<article class="step"><img src="images/method-purpose.jpg" alt="Couple smiling by the water"><span class="num">01</span><h3>Define the Purpose</h3><p>Without a purpose, motivation levels will likely be low, leading to slow or no movement. Research reveals approximately 25% of adult Americans believe a clear sense of purpose is what makes their lives meaningful.</p><p class="q">What should you consider when defining the purpose?</p></article>
+<article class="step"><img src="images/method-distractions.jpg" alt="Two people walking on a rooftop terrace"><span class="num">02</span><h3>Reduce Distractions</h3><p>Some distractions we can control, like emotions. Others we cannot directly control, like policies and laws. Too many of either slows movement and leads to less desired outcomes.</p><p class="q">How do you reduce distractions to improve focus and performance?</p></article>
+<article class="step"><img src="images/method-discipline.jpg" alt="Woman running up steps"><span class="num">03</span><h3>Implement Discipline</h3><p>People who implement self-discipline are happier: they handle goal conflicts better, spend less time on unhealthy behaviors, and make positive decisions with less stress.</p><p class="q">What does it take to consistently implement self-discipline?</p></article>
+</div>
+</div>
+</section>
+
+<section class="pad ess" id="essentials">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow" style="color:#FFB49F">Essentials for Movement</p><h2>You have the power to determine your pathway.</h2><p>You can change your pathway at any time. Stop blaming others and stop making excuses. You have the ability to choose.</p></div>
+<div class="ess-grid">
+<article class="ess-card"><img src="images/ess-mindset.jpg" alt="Young woman smiling on a staircase"><div class="b"><h3>Mindset</h3><p>Our views and knowledge shape how we behave, act and think. Our mental component plays a key role in our performance in life.</p></div></article>
+<article class="ess-card"><img src="images/ess-awareness.jpg" alt="Young man standing on railway tracks"><div class="b"><h3>Awareness &amp; Self Control</h3><p>Learnable parts of Emotional Intelligence. EQ accounts for 58% of performance in all types of jobs, and 90% of top performers score high in EQ.</p></div></article>
+<article class="ess-card"><img src="images/ess-health.jpg" alt="Man smiling against a wooden wall"><div class="b"><h3>Health</h3><p>Regular exercise and a consistent healthy diet boost immunity, energy, confidence and motivation. Keep it simple to stick with it.</p></div></article>
+<article class="ess-card"><img src="images/ess-capacity.jpg" alt="Person writing a plan on a picnic blanket"><div class="b"><h3>Human Capacity</h3><p>The maximum output we can produce with the resources we have. Structure, process and time management expand it.</p></div></article>
+</div>
+<div class="think"><span>Think.</span><span>Move.</span></div>
+</div>
+</section>
+
+<section class="pad" id="values">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow">Vision &amp; Mission</p><h2>Improve Within, Elevate Others, and Win in Results</h2><p>By using starter resources for more timely self-development and goal achievement. These are the Mentality Movement<span class="tm">™</span> core values.</p></div>
+<div class="values">
+<div><img src="images/icon-purpose.jpg" alt="" width="190" height="185"><h3>Purpose</h3><p>“If our purpose in life is to serve and we are fulfilling our purpose, we will automatically elevate others.”</p></div>
+<div><img src="images/icon-balance.jpg" alt="" width="190" height="185"><h3>Balance</h3><p>“Without structure, time management, and processes, we may struggle to act, to handle a high workload and to reach higher levels of achievement.”</p></div>
+<div><img src="images/icon-discipline.jpg" alt="" width="190" height="185"><h3>Discipline</h3><p>“Self-Motivation will not always be present, and to continue to move forward, we must be focused and self-disciplined.”</p></div>
+<div><img src="images/icon-time.jpg" alt="" width="190" height="185"><h3>Time</h3><p>“Time is special, don’t waste it on inefficient, non-important activities.”</p></div>
+</div>
+</div>
+</section>
+
+<section class="pad founder" id="founder">
+<div class="wrap split">
+<div class="founder-photos">
+<img class="a" src="images/nicole-1.jpg" alt="Nicole Mott, founder of Mentality Movement">
+<img class="b2" src="images/nicole-3.jpg" alt="Nicole Mott seated in a leather chair">
+</div>
+<div>
+<p class="eyebrow">Meet the Founder</p>
+<h2>Nicole Mott</h2>
+<p>Founder and owner of Mentality Movement<span class="tm">™</span>, LLC, and Director, Sales Enablement at Exterro. With almost two decades in sales, operations, training and leadership development, including directing Intuitive Surgical’s Business School, Nicole knows what it takes to achieve the highest level of performance in the least amount of time.</p>
+<blockquote>“The number one complaint that I receive is ‘I don’t have time…’ These individuals have inspired me to find a solution that would help elevate others to achieve their desired goals faster.”</blockquote>
+<p>Her oldest son, diagnosed with Tourette’s Syndrome at 8, reached an MLS academy team at 13 and later started as a freshman on a D2 soccer team: living proof of the Essentials for Movement.</p>
+<div class="book"><div class="cover">The Undeniable Power of Movement</div><div class="t"><b>The Undeniable Power of Movement</b><span style="font-size:14px">The book by Nicole Mott</span></div><a class="btn btn-orange" href="https://amzn.to/3TmC528" style="min-height:44px;padding:0 24px">Buy Book</a></div>
+<div class="creds"><span>Coaching with GROW® Facilitator</span><span>Command of the Message Certified</span><span>Lean Six Sigma Yellow Belt</span><span>Emotional Intelligence 2.0</span><span>Passed 1-65 Exam</span><span>MBA, University of Phoenix</span></div>
+</div>
+</div>
+</section>
+
+<section class="pad" id="testimonials">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow">Experience Working With Nicole</p><h2>What people say</h2></div>
+<div class="quotes">
+<figure class="quote" style="margin:0"><p>“Nicole is a powerhouse… I appreciate Nicole's ability to set clear expectations, overcome obstacles, and provide help when it's needed.”</p><figcaption class="who">Katie Dodwell<span>Manager Revenue Enablement, OneTrust</span></figcaption></figure>
+<figure class="quote" style="margin:0"><p>“I highly recommend any teenage sports team listen to Nicole Mott's presentation on good sportsmanship, effort, teamwork, responsibility, and more.”</p><figcaption class="who">Ashley Hunt<span>Real Estate Agent, Madison Realty</span></figcaption></figure>
+<figure class="quote" style="margin:0"><p>“Nicole's knowledge &amp; delivery in this area was top notch &amp; we all came away with new perspectives of doing things within our own roles.”</p><figcaption class="who">S. Fraser<span>North Branch Director, Gwinnett Soccer Association</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="pad focus" id="membership">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow">Membership</p><h2>The MINDMOVE<span class="tm">™</span> Experience</h2><p>24/7 access to learning modules, editable starter resources, on-demand workshops, workouts and insights from successful people.</p></div>
+<div class="plans">
+<div class="plan"><h3>Free Membership</h3><div class="price">$0<small>Always free</small></div><p>Start building focus &amp; discipline today.</p>
+<ul><li><span><b>Methodology &amp; Essentials Modules</b>What it takes to initiate and maintain movement.</span></li><li><span><b>Starter Resources</b>Download and customize resources to get started.</span></li><li><span><b>Insight Videos</b>Entrepreneurs, leaders, athletes, including an NFL Hall of Fame member.</span></li><li><span><b>Workout Videos</b>Pre-built HIIT workouts.</span></li></ul>
+<a class="btn btn-teal" href="https://mindmove.co/join-now/">Join Free</a></div>
+<div class="plan elite"><span class="tag">LIFETIME ACCESS</span><h3>ELITE Access</h3><div class="price">$97<small style="color:#FFB49F">One-time, lifetime</small></div><p>Everything in Free, plus the tools built for faster results.</p>
+<ul><li><span><b>ELITE Performance Assessment</b>Where you stand across 8 attributes that separate the ELITE.</span></li><li><span><b>My Movement Plan</b>Walk in with your starter Movement Plan already built.</span></li><li><span><b>AI Transformation Guide for Enablement Leaders</b>A practitioner’s playbook for leading the AI transformation.</span></li></ul>
+<a class="btn btn-orange" href="https://mindmove.co/join-now/">Get ELITE Access</a></div>
+</div>
+</div>
+</section>
+
+<section class="pad" id="partners">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow">Working Together</p><h2>One way to elevate others is through support</h2></div>
+<div class="partners">
+<article class="partner"><div class="logo"><img src="images/brothers-run.jpg" alt="Brothers’ Run"></div><h3>Brothers’ Run</h3><p>Established in memory of Mason &amp; Ethan Gilbert to promote school programs for adolescent mental health. Mentality Movement donates each year.</p><a href="https://www.brothersrun.com/">Learn more →</a></article>
+<article class="partner"><div class="logo"><span class="wordmark jp">Juice Plus+</span></div><h3>Juice Plus</h3><p>Added nutrition from plant-based ingredients, every day. Nicole takes it consistently for energy and recovery.</p><a href="https://nicolemott.juiceplus.com/us/en">Learn more →</a></article>
+<article class="partner"><div class="logo"><span class="wordmark">InsideOut <span style="font-weight:400;color:#7D8E95">Development</span></span></div><h3>InsideOut Development</h3><p>Home of the GROW® Model. Nicole is certified to facilitate Coaching with GROW®, available on request via InsideOut.</p><a href="https://www.insideoutdev.com/">Learn more →</a></article>
+</div>
+</div>
+</section>
+
+<section class="cta-band">
+<img src="images/orange-pattern.jpg" alt="">
+<div class="wrap">
+<div><h2>Why Wait? Get Moving Today!</h2><p>We will achieve goals faster if we implement self-development practices rather than waiting for others to develop us.</p></div>
+<a class="btn btn-white" href="https://mindmove.co/join-now/">Join Now For Free</a>
+</div>
+</section>
+</main>
+
+<footer id="contact">
+<div class="wrap">
+<div class="grid">
+<img class="flogo" src="images/footer-logo.jpg" alt="Mentality Movement" width="510" height="120">
+<nav aria-label="Footer"><a href="https://a.co/d/8k9Qfqw">Buy Book</a><a href="https://mindmove.co/contact/">Contact</a><a href="https://mindmove.co/privacy-policy/">Privacy Policy</a><a href="https://mindmove.co/disclaimer/">Disclaimer</a><a href="https://mindmove.co/terms-of-service/">Terms of Service</a></nav>
+</div>
+<div class="legal"><span>© 2026 Mentality Movement, LLC. All Rights Reserved.</span><a href="mailto:info@mindmove.co">info@mindmove.co</a><span>Metro Atlanta Area</span></div>
+</div>
+</footer>
+
+<script>
+(function(){
+var b=document.querySelector('.menu-btn'),n=document.getElementById('main-nav');
+function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');n.classList.toggle('open',o);}
+b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true');});
+n.querySelectorAll('button.top').forEach(function(t){t.addEventListener('click',function(){var it=t.parentNode,o=!it.classList.contains('open');n.querySelectorAll('.item.open').forEach(function(x){if(x!==it)x.classList.remove('open');});it.classList.toggle('open',o);t.setAttribute('aria-expanded',o);});});
+n.addEventListener('click',function(e){var a=e.target.closest('a');if(a)set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);n.querySelectorAll('.item.open').forEach(function(x){x.classList.remove('open');});}});
+})();
+</script>
+</body>
+</html>
